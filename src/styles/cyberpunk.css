@@ -1,0 +1,51 @@
+/*
+ * Cyberpunk Neon detail sheet, mounted for exactly the owning bundle lifetime.
+ * Only decoration that cannot ride theme tokens lives here: the webfont faces
+ * themselves (an @import is stylesheet-level, not a variable) and pseudo-element
+ * styling that no inline token can express. Everything else — palette and
+ * typefaces alike — belongs to the registered theme's token map.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Orbitron:wght@500;600;700;800&family=Share+Tech+Mono&display=swap');
+
+::selection {
+  background: rgba(0, 240, 255, 0.35);
+  color: #ffffff;
+}
+
+/* Neon haze behind the glass: soft fixed glows the translucent surfaces
+   compose over. Pure decoration on generic elements; the token system keeps
+   owning every product surface's actual paint. */
+html {
+  background-color: #0d0221;
+}
+
+body {
+  background-image:
+    radial-gradient(1200px 800px at 12% -8%, rgba(0, 240, 255, 0.20), transparent 60%),
+    radial-gradient(1000px 700px at 105% 18%, rgba(255, 42, 109, 0.17), transparent 62%),
+    radial-gradient(1100px 900px at 50% 115%, rgba(185, 103, 255, 0.19), transparent 65%);
+  background-attachment: fixed;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(0, 240, 255, 0.45), rgba(185, 103, 255, 0.5));
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(0, 240, 255, 0.75), rgba(185, 103, 255, 0.8));
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
